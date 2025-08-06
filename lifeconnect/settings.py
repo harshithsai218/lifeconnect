@@ -11,7 +11,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
 from pathlib import Path
-from decouple import config
+from decouple import config,Csv
 from datetime import timedelta
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -26,9 +26,9 @@ SECRET_KEY = config('SECRET_KEY')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = config('DEBUG', default=True, cast=bool)
 
-ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='*', cast=list)
-
-
+ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='*', cast=Csv())
+#ALLOWED_HOSTS=['127.0.0.1','localhost']
+print("🧪 DEBUG: ALLOWED_HOSTS =", ALLOWED_HOSTS)
 # Application definition
 
 INSTALLED_APPS = [
@@ -44,7 +44,6 @@ INSTALLED_APPS = [
     'drf_yasg',
     #added apps
     'apps.accounts',
-    'apps.appointments',
     'apps.doctors',
     'apps.patients',
     'apps.appointments',
@@ -55,15 +54,13 @@ INSTALLED_APPS = [
     'apps.donations',
     'apps.events',
     'apps.reports',
-    'apps.utils',
-    'apps.female_wellness',
 ]
 
 # THS JWT Authentication
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': (
         'rest_framework_simplejwt.authentication.JWTAuthentication',
-    ),
+    ),
 }
 
 #THS JWT Settings
